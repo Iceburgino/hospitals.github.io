@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="uk">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#b3261e">
-<title>Nearest neurosurgery: Lviv – Munich</title>
+<title>Найближча нейрохірургія: Львів – Мюнхен</title>
 <style>
 /* required styles */
 
@@ -697,10 +697,11 @@ h2{margin:0;font-size:19px;line-height:1.2}
 .btns{display:flex;gap:8px;margin-top:10px}
 .btn{flex:1;display:block;padding:13px 8px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--fg);font:inherit;font-size:16px;font-weight:600;text-align:center;text-decoration:none}
 .btn.go{border-color:var(--acc);background:var(--acc);color:var(--accfg)}
-.last{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:8px}
-#telnote{margin:0;font-size:13px;color:var(--mut)}
-#listbtn{flex:none;margin-left:auto;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:none;color:var(--fg);font:inherit;font-size:14px;font-weight:600}
-#sheet{position:fixed;inset:0;z-index:2000;display:flex;flex-direction:column;background:var(--bg)}
+.last{display:flex;gap:8px;margin-top:8px}
+#telnote{margin:6px 0 0;font-size:13px;color:var(--mut)}
+.last button{flex:1;padding:10px 6px;border:1px solid var(--line);border-radius:10px;background:none;color:var(--fg);font:inherit;font-size:15px;font-weight:600}
+#saybtn{border-color:var(--acc);color:var(--acc)}
+.sheet{position:fixed;inset:0;z-index:2000;display:flex;flex-direction:column;background:var(--bg)}
 .sh{flex:none;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 14px;border-bottom:1px solid var(--line)}
 .sh b{font-size:16px}
 .sh button{padding:9px 14px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--fg);font:inherit;font-weight:600}
@@ -712,6 +713,18 @@ h2{margin:0;font-size:19px;line-height:1.2}
 .row small{display:block;margin-top:2px;font-size:13px;color:var(--mut)}
 .row small.pts{margin-top:5px;color:var(--fg)}
 .foot{margin:16px 2px 0;font-size:12px;color:var(--mut)}
+.chips{display:flex;gap:6px;margin-bottom:10px}
+.chips button{flex:1;padding:9px 2px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--fg);font:inherit;font-size:14px;font-weight:600}
+.chips button.on{border-color:var(--acc);background:var(--acc);color:var(--accfg)}
+.callrow{display:flex;gap:8px}
+.callrow a{flex:1;padding:12px;border-radius:12px;background:#b3261e;color:#fff;font-size:17px;font-weight:700;text-align:center;text-decoration:none}
+.sb h3{margin:18px 2px 8px;font-size:13px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--mut)}
+.ph{margin:0 0 8px;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.ph p{margin:0}
+.ph .m{font-size:14px;color:var(--mut)}
+.ph .o{margin-top:4px;font-size:20px;line-height:1.25;font-weight:700}
+.ph .r{margin-top:4px;font-size:18px;line-height:1.3;color:var(--acc)}
+.ph.one .m{font-size:19px;line-height:1.3;font-weight:600;color:var(--fg)}
 [hidden]{display:none!important}
 @media (max-height:640px){#haddr{display:none}}
 @media (orientation:landscape) and (max-height:560px){
@@ -749,31 +762,40 @@ h2{font-size:17px}
 </head>
 <body>
 <header>
-<h1>Nearest neurosurgery</h1>
-<nav><a href="tel:112">112</a><a href="tel:103">103 <span>UA</span></a></nav>
+<h1>Найближча нейрохірургія</h1>
+<nav><a href="tel:112">112</a><a href="tel:103">103 <span>УКР</span></a></nav>
 </header>
 <div id="wrap">
 <div id="map"></div>
-<button id="fit" class="mb" type="button" aria-label="Show the whole route" title="Whole route"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="18" r="2.5"/><circle cx="19" cy="6" r="2.5"/><path d="M7.5 18H14a3 3 0 0 0 0-6h-4a3 3 0 0 1 0-6h6.5"/></svg></button>
-<button id="me" class="mb" type="button" aria-label="My location and nearest hospital" title="My location"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="1.8" fill="currentColor"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg></button>
+<button id="fit" class="mb" type="button" aria-label="Показати весь маршрут" title="Весь маршрут"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="18" r="2.5"/><circle cx="19" cy="6" r="2.5"/><path d="M7.5 18H14a3 3 0 0 0 0-6h-4a3 3 0 0 1 0-6h6.5"/></svg></button>
+<button id="me" class="mb" type="button" aria-label="Моє місцезнаходження і найближча лікарня" title="Моє місцезнаходження"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="1.8" fill="currentColor"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg></button>
 </div>
 <section id="panel">
 <p id="status" role="status"></p>
 <div id="card" hidden>
-<div><span id="mode" class="tag"></span><span id="uni" class="tag">University centre</span></div>
+<div><span id="mode" class="tag"></span><span id="uni" class="tag">Університетська клініка</span></div>
 <h2 id="hname"></h2>
 <p id="hwhere"></p>
 <p id="haddr"></p>
-<div class="btns"><a id="go" class="btn go">Navigate</a><a id="call" class="btn">Call hospital</a></div>
+<div class="btns"><a id="go" class="btn go">Маршрут</a><a id="call" class="btn">Подзвонити</a></div>
+<p id="telnote"></p>
 </div>
-<div class="last"><p id="telnote"></p><button id="listbtn" type="button">All hospitals</button></div>
+<div class="last"><button id="saybtn" type="button">Що сказати</button><button id="listbtn" type="button">Усі лікарні</button></div>
 </section>
-<div id="sheet" hidden>
-<div class="sh"><b>All hospitals, Lviv to Munich</b><button id="close" type="button">Close</button></div>
+<div id="sheet" class="sheet" hidden>
+<div class="sh"><b>Усі лікарні, Львів – Мюнхен</b><button id="close" type="button">Закрити</button></div>
 <div class="sb">
-<a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;origin=Lviv%2C+Ukraine&amp;destination=Munich%2C+Germany&amp;waypoints=Dresden%2C+Germany&amp;travelmode=driving">Whole route in Google Maps</a>
+<a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;origin=Lviv%2C+Ukraine&amp;destination=Munich%2C+Germany&amp;waypoints=Dresden%2C+Germany&amp;travelmode=driving">Увесь маршрут у Google Maps</a>
 <div id="all"></div>
-<p class="foot">Distances are straight-line. Addresses and numbers checked 20 Dec 2026.<span id="off"></span></p>
+<p class="foot">Відстані — по прямій. Адреси й номери перевірено 20.12.2026.<span id="off"></span></p>
+</div>
+</div>
+<div id="say" class="sheet" hidden>
+<div class="sh"><b>Що сказати</b><button id="sayclose" type="button">Закрити</button></div>
+<div class="sb">
+<div class="chips" id="langs"></div>
+<div class="callrow" id="callrow"></div>
+<div id="phrases"></div>
 </div>
 </div>
 <script>
@@ -789,52 +811,146 @@ h2{font-size:17px}
 'use strict';
 
 /* Hospitals with adult neurosurgery, in route order.
-   n name, c city, cc country, a address, t phone shown, th phone dialled,
-   tl what the number reaches, la/lo coordinates, u university centre,
-   k label tier on the map (1 always shown, 3 only when zoomed in) */
+   n name as written on site, s name to say (if different), np how to read it in Ukrainian letters,
+   cu / co / cp city in Ukrainian / original / how to read it, cc country, a address,
+   t phone shown, th phone dialled, tl what the number reaches, la/lo coordinates,
+   u university centre, k label tier on the map (1 always shown, 3 only when zoomed in) */
 var H = [
- {n:'St. Panteleimon Hospital (Лікарня Св. Пантелеймона)', c:'Lviv', cc:'UA', a:'вул. Миколайчука 9, Львів', t:'0 800 333 003', th:'+380800333003', tl:'Hospital hotline', la:49.87418, lo:24.03962, k:1},
- {n:'Kliniczny Szpital Wojewódzki nr 2', c:'Rzeszów', cc:'PL', a:'ul. Lwowska 60, 35-301 Rzeszów', t:'+48 17 866 40 00', th:'+48178664000', tl:'Switchboard', la:50.03545, lo:22.03554, k:2},
- {n:'Szpital Wojewódzki im. św. Łukasza', c:'Tarnów', cc:'PL', a:'ul. Lwowska 178a, 33-100 Tarnów', t:'+48 14 631 50 00', th:'+48146315000', tl:'Switchboard', la:50.01264, lo:21.03310, k:2},
- {n:'Szpital Uniwersytecki', c:'Kraków', cc:'PL', a:'ul. Jakubowskiego 2, 30-688 Kraków', t:'+48 12 400 17 50', th:'+48124001750', tl:'Emergency department', la:50.00986, lo:20.00259, u:1, k:1},
- {n:'Uniwersyteckie Centrum Kliniczne (Ligota)', c:'Katowice', cc:'PL', a:'ul. Medyków 14, 40-752 Katowice', t:'+48 32 789 40 00', th:'+48327894000', tl:'Switchboard', la:50.22394, lo:18.95448, u:1, k:2},
- {n:'Uniwersytecki Szpital Kliniczny', c:'Opole', cc:'PL', a:'al. Witosa 26, 45-401 Opole', t:'+48 77 452 07 45', th:'+48774520745', tl:'Switchboard', la:50.67690, lo:17.97582, u:1, k:2},
- {n:'Uniwersytecki Szpital Kliniczny', c:'Wrocław', cc:'PL', a:'ul. Borowska 213, 50-556 Wrocław', t:'+48 71 733 29 64', th:'+48717332964', tl:'Emergency department', la:51.07441, lo:17.03096, u:1, k:1},
- {n:'Wojewódzki Szpital Specjalistyczny', c:'Legnica', cc:'PL', a:'ul. Iwaszkiewicza 5, 59-220 Legnica', t:'+48 76 721 10 00', th:'+48767211000', tl:'Switchboard', la:51.20841, lo:16.21640, k:2},
- {n:'Städtisches Klinikum Görlitz', c:'Görlitz', cc:'DE', a:'Girbigsdorfer Str. 1-3, 02828 Görlitz', t:'+49 3581 37-0', th:'+493581370', tl:'Switchboard', la:51.16105, lo:14.96911, k:2},
- {n:'Universitätsklinikum Carl Gustav Carus', c:'Dresden', cc:'DE', a:'Fetscherstr. 74, 01307 Dresden', t:'+49 351 458-0', th:'+493514580', tl:'Switchboard', la:51.05704, lo:13.78132, u:1, k:1},
- {n:'Klinikum Chemnitz', c:'Chemnitz', cc:'DE', a:'Flemmingstr. 2, 09116 Chemnitz', t:'+49 371 333-0', th:'+493713330', tl:'Switchboard', la:50.84449, lo:12.88609, k:2},
- {n:'Heinrich-Braun-Klinikum', c:'Zwickau', cc:'DE', a:'Karl-Keil-Str. 35, 08060 Zwickau', t:'+49 375 51-0', th:'+49375510', tl:'Switchboard', la:50.72200, lo:12.43246, k:3},
- {n:'Helios Vogtland-Klinikum', c:'Plauen', cc:'DE', a:'Röntgenstr. 2, 08529 Plauen', t:'+49 3741 49-0', th:'+493741490', tl:'Switchboard', la:50.49179, lo:12.15353, k:3},
- {n:'Sana Klinikum Hof', c:'Hof', cc:'DE', a:'Eppenreuther Str. 9, 95032 Hof', t:'+49 9281 98-0', th:'+499281980', tl:'Switchboard', la:50.30292, lo:11.91553, k:2},
- {n:'Klinikum Bayreuth, Klinik Hohe Warte', c:'Bayreuth', cc:'DE', a:'Hohe Warte 8, 95445 Bayreuth', t:'+49 921 400-01', th:'+4992140001', tl:'Switchboard, Hohe Warte site', la:49.96803, lo:11.58507, k:2},
- {n:'Klinikum Nürnberg Süd', c:'Nuremberg', cc:'DE', a:'Breslauer Str. 201, 90471 Nürnberg', t:'+49 911 398-0', th:'+499113980', tl:'Switchboard', la:49.41281, lo:11.14857, u:1, k:1},
- {n:'Klinikum Ingolstadt', c:'Ingolstadt', cc:'DE', a:'Krumenauerstr. 25, 85049 Ingolstadt', t:'+49 841 880-0', th:'+498418800', tl:'Switchboard', la:48.77049, lo:11.37728, k:2},
- {n:'TUM Klinikum rechts der Isar', c:'Munich', cc:'DE', a:'Ismaninger Str. 22, 81675 München', t:'+49 89 4140-0', th:'+498941400', tl:'Switchboard', la:48.13696, lo:11.59879, u:1, k:1},
- {n:'LMU Klinikum Großhadern', c:'Munich', lb:'Großhadern', cc:'DE', a:'Marchioninistr. 15, 81377 München', t:'+49 89 4400-0', th:'+498944000', tl:'Switchboard', la:48.11142, lo:11.47030, u:1, k:3}
+ {n:'Лікарня Святого Пантелеймона', cu:'Львів', co:'Львів', cc:'UA', a:'вул. Миколайчука 9, Львів', t:'0 800 333 003', th:'+380800333003', tl:'Гаряча лінія лікарні', la:49.87418, lo:24.03962, k:1},
+ {n:'Kliniczny Szpital Wojewódzki nr 2', s:'Kliniczny Szpital Wojewódzki numer dwa', np:'Кліні́чни шпі́таль воєву́дзкі ну́мер два', cu:'Ряшів', co:'Rzeszów', cp:'Же́шуф', cc:'PL', a:'ul. Lwowska 60, 35-301 Rzeszów', t:'+48 17 866 40 00', th:'+48178664000', tl:'Комутатор', la:50.03545, lo:22.03554, k:2},
+ {n:'Szpital Wojewódzki im. św. Łukasza', s:'Szpital Wojewódzki świętego Łukasza', np:'Шпі́таль воєву́дзкі сьвєнте́ґо Вука́ша', cu:'Тарнів', co:'Tarnów', cp:'Та́рнуф', cc:'PL', a:'ul. Lwowska 178a, 33-100 Tarnów', t:'+48 14 631 50 00', th:'+48146315000', tl:'Комутатор', la:50.01264, lo:21.03310, k:2},
+ {n:'Szpital Uniwersytecki', np:'Шпі́таль університе́цкі', cu:'Краків', co:'Kraków', cp:'Кра́куф', cc:'PL', a:'ul. Jakubowskiego 2, 30-688 Kraków', t:'+48 12 400 17 50', th:'+48124001750', tl:'Приймальне відділення', la:50.00986, lo:20.00259, u:1, k:1},
+ {n:'Uniwersyteckie Centrum Kliniczne (Ligota)', s:'Uniwersyteckie Centrum Kliniczne, Ligota', np:'Університе́цкє це́нтрум кліні́чне, Ліґо́та', cu:'Катовіце', co:'Katowice', cp:'Катові́це', cc:'PL', a:'ul. Medyków 14, 40-752 Katowice', t:'+48 32 789 40 00', th:'+48327894000', tl:'Комутатор', la:50.22394, lo:18.95448, u:1, k:2},
+ {n:'Uniwersytecki Szpital Kliniczny', np:'Університе́цкі шпі́таль кліні́чни', cu:'Ополе', co:'Opole', cp:'Опо́лє', cc:'PL', a:'al. Witosa 26, 45-401 Opole', t:'+48 77 452 07 45', th:'+48774520745', tl:'Комутатор', la:50.67690, lo:17.97582, u:1, k:2},
+ {n:'Uniwersytecki Szpital Kliniczny', s:'Uniwersytecki Szpital Kliniczny, ulica Borowska', np:'Університе́цкі шпі́таль кліні́чни, улі́ца Боро́фска', cu:'Вроцлав', co:'Wrocław', cp:'Вро́цваф', cc:'PL', a:'ul. Borowska 213, 50-556 Wrocław', t:'+48 71 733 29 64', th:'+48717332964', tl:'Приймальне відділення', la:51.07441, lo:17.03096, u:1, k:1},
+ {n:'Wojewódzki Szpital Specjalistyczny', np:'Воєву́дзкі шпі́таль спецьялісти́чни', cu:'Легниця', co:'Legnica', cp:'Леґні́ца', cc:'PL', a:'ul. Iwaszkiewicza 5, 59-220 Legnica', t:'+48 76 721 10 00', th:'+48767211000', tl:'Комутатор', la:51.20841, lo:16.21640, k:2},
+ {n:'Städtisches Klinikum Görlitz', s:'Städtisches Klinikum', np:'Ште́тішес клі́нікум', cu:'Герліц', co:'Görlitz', cp:'Ґьо́рліц', cc:'DE', a:'Girbigsdorfer Str. 1-3, 02828 Görlitz', t:'+49 3581 37-0', th:'+493581370', tl:'Комутатор', la:51.16105, lo:14.96911, k:2},
+ {n:'Universitätsklinikum Carl Gustav Carus', s:'Universitätsklinikum', np:'Універзіте́тс-клі́нікум', cu:'Дрезден', co:'Dresden', cp:'Дре́зден', cc:'DE', a:'Fetscherstr. 74, 01307 Dresden', t:'+49 351 458-0', th:'+493514580', tl:'Комутатор', la:51.05704, lo:13.78132, u:1, k:1},
+ {n:'Klinikum Chemnitz', s:'Klinikum', np:'Клі́нікум', cu:'Хемніц', co:'Chemnitz', cp:'Ке́мніц', cc:'DE', a:'Flemmingstr. 2, 09116 Chemnitz', t:'+49 371 333-0', th:'+493713330', tl:'Комутатор', la:50.84449, lo:12.88609, k:2},
+ {n:'Heinrich-Braun-Klinikum', np:'Га́йнріх-Бра́ун-клі́нікум', cu:'Цвіккау', co:'Zwickau', cp:'Цві́кау', cc:'DE', a:'Karl-Keil-Str. 35, 08060 Zwickau', t:'+49 375 51-0', th:'+49375510', tl:'Комутатор', la:50.72200, lo:12.43246, k:3},
+ {n:'Helios Vogtland-Klinikum', np:'Ге́ліос-Фо́ґтлянд-клі́нікум', cu:'Плауен', co:'Plauen', cp:'Пла́уен', cc:'DE', a:'Röntgenstr. 2, 08529 Plauen', t:'+49 3741 49-0', th:'+493741490', tl:'Комутатор', la:50.49179, lo:12.15353, k:3},
+ {n:'Sana Klinikum Hof', s:'Sana Klinikum', np:'За́на-клі́нікум', cu:'Гоф', co:'Hof', cp:'Гоф', cc:'DE', a:'Eppenreuther Str. 9, 95032 Hof', t:'+49 9281 98-0', th:'+499281980', tl:'Комутатор', la:50.30292, lo:11.91553, k:2},
+ {n:'Klinikum Bayreuth, Klinik Hohe Warte', s:'Klinik Hohe Warte', np:'Клі́нік Го́е Ва́рте', cu:'Байройт', co:'Bayreuth', cp:'Байро́йт', cc:'DE', a:'Hohe Warte 8, 95445 Bayreuth', t:'+49 921 400-01', th:'+4992140001', tl:'Комутатор, корпус Hohe Warte', la:49.96803, lo:11.58507, k:2},
+ {n:'Klinikum Nürnberg Süd', s:'Klinikum Süd', np:'Клі́нікум Зюд', cu:'Нюрнберг', co:'Nürnberg', cp:'Ню́рнберк', cc:'DE', a:'Breslauer Str. 201, 90471 Nürnberg', t:'+49 911 398-0', th:'+499113980', tl:'Комутатор', la:49.41281, lo:11.14857, u:1, k:1},
+ {n:'Klinikum Ingolstadt', s:'Klinikum', np:'Клі́нікум', cu:'Інгольштадт', co:'Ingolstadt', cp:'І́нґольштат', cc:'DE', a:'Krumenauerstr. 25, 85049 Ingolstadt', t:'+49 841 880-0', th:'+498418800', tl:'Комутатор', la:48.77049, lo:11.37728, k:2},
+ {n:'TUM Klinikum rechts der Isar', s:'Klinikum rechts der Isar', np:'Клі́нікум рехтс дер І́зар', cu:'Мюнхен', co:'München', cp:'Мю́нхен', cc:'DE', a:'Ismaninger Str. 22, 81675 München', t:'+49 89 4140-0', th:'+498941400', tl:'Комутатор', la:48.13696, lo:11.59879, u:1, k:1},
+ {n:'LMU Klinikum Großhadern', s:'Klinikum Großhadern', np:'Клі́нікум Ґросга́дерн', cu:'Мюнхен', lb:'Ґросгадерн', co:'München', cp:'Мю́нхен', cc:'DE', a:'Marchioninistr. 15, 81377 München', t:'+49 89 4400-0', th:'+498944000', tl:'Комутатор', la:48.11142, lo:11.47030, u:1, k:3}
 ];
 
-/* Points along the road, in driving order Lviv -> Munich */
+/* Points along the road, in driving order Lviv -> Munich:
+   [name in Ukrainian, lat, lon, name as on road signs, how to read that name in Ukrainian letters] */
 var P = [
- ['Lviv',49.840,24.030],['Ivano-Frankove',49.920,23.730],['Novoiavorivsk',49.930,23.570],['Yavoriv',49.940,23.390],['Krakovets border',49.956,23.130],
- ['Korczowa border',49.953,23.080],['Radymno',49.945,22.820],['Jarosław',50.040,22.640],['Przeworsk',50.080,22.490],['Łańcut',50.100,22.230],
- ['Rzeszów',50.090,22.050],['Sędziszów Młp.',50.080,21.700],['Dębica',50.080,21.410],['Tarnów',50.050,20.990],['Brzesko',49.990,20.610],
- ['Bochnia',49.990,20.430],['Kraków Wieliczka',49.995,20.030],['Kraków Balice',50.070,19.800],['Chrzanów',50.120,19.400],['Mysłowice',50.210,19.140],
- ['Katowice',50.240,19.020],['Gliwice',50.270,18.710],['Kleszczów',50.330,18.560],['Strzelce Opolskie',50.450,18.290],['Krapkowice',50.500,18.030],
- ['Opole',50.570,17.890],['Brzeg',50.780,17.410],['Oława',50.880,17.200],['Wrocław',51.035,16.970],['Kąty Wrocławskie',51.045,16.780],
- ['Kostomłoty',51.060,16.680],['Legnica',51.170,16.180],['Chojnów',51.230,15.930],['Bolesławiec',51.230,15.580],['Zgorzelec border',51.180,15.000],
- ['Görlitz',51.175,14.950],['Weißenberg',51.200,14.660],['Bautzen',51.210,14.440],['Burkau',51.180,14.170],['Pulsnitz',51.190,14.000],
- ['Dresden',51.110,13.740],['Wilsdruff',51.060,13.540],['Nossen',51.070,13.320],['Hainichen',50.970,13.130],['Chemnitz',50.865,12.840],
- ['Stollberg',50.720,12.770],['Hartenstein',50.670,12.670],['Zwickau',50.670,12.480],['Reichenbach',50.590,12.280],['Plauen',50.480,12.170],
- ['Hof',50.340,11.850],['Münchberg',50.190,11.770],['Gefrees',50.095,11.720],['Bayreuth',49.960,11.610],['Pegnitz',49.750,11.540],
- ['Schnaittach',49.560,11.350],['Nuremberg',49.430,11.200],['Hilpoltstein',49.190,11.240],['Greding',49.050,11.350],['Denkendorf',48.930,11.460],
- ['Ingolstadt',48.790,11.470],['Pfaffenhofen',48.560,11.540],['Allershausen',48.430,11.600],['Munich',48.180,11.600]
+ ['Львів',49.840,24.030],['Івано-Франкове',49.920,23.730],['Новояворівськ',49.930,23.570],['Яворів',49.940,23.390],['Краковець (кордон)',49.956,23.130,'Краковець'],
+ ['Корчова (кордон)',49.953,23.080,'Korczowa','Корчо́ва'],['Радимно',49.945,22.820,'Radymno','Ради́мно'],['Ярослав',50.040,22.640,'Jarosław','Яро́сваф'],['Переворськ',50.080,22.490,'Przeworsk','Пше́ворск'],['Ланьцут',50.100,22.230,'Łańcut','Ва́ньцут'],
+ ['Ряшів',50.090,22.050,'Rzeszów','Же́шуф'],['Сендзішув',50.080,21.700,'Sędziszów Małopolski','Сендзі́шуф Мавопо́льскі'],['Дембиця',50.080,21.410,'Dębica','Дембі́ца'],['Тарнів',50.050,20.990,'Tarnów','Та́рнуф'],['Бжесько',49.990,20.610,'Brzesko','Бже́ско'],
+ ['Бохня',49.990,20.430,'Bochnia','Бо́хня'],['Краків (Величка)',49.995,20.030,'Kraków','Кра́куф'],['Краків (Баліце)',50.070,19.800,'Kraków','Кра́куф'],['Хшанув',50.120,19.400,'Chrzanów','Хша́нуф'],['Мисловіце',50.210,19.140,'Mysłowice','Мисвові́це'],
+ ['Катовіце',50.240,19.020,'Katowice','Катові́це'],['Глівіце',50.270,18.710,'Gliwice','Ґліві́це'],['Клещув',50.330,18.560,'Kleszczów','Кле́щуф'],['Стшельце-Опольське',50.450,18.290,'Strzelce Opolskie','Стше́льце Опо́льскє'],['Крапковіце',50.500,18.030,'Krapkowice','Крапкові́це'],
+ ['Ополе',50.570,17.890,'Opole','Опо́лє'],['Бжег',50.780,17.410,'Brzeg','Бжек'],['Олава',50.880,17.200,'Oława','Ова́ва'],['Вроцлав',51.035,16.970,'Wrocław','Вро́цваф'],['Конти-Вроцлавські',51.045,16.780,'Kąty Wrocławskie','Ко́нти Вроцва́фскє'],
+ ['Костомлоти',51.060,16.680,'Kostomłoty','Костомво́ти'],['Легниця',51.170,16.180,'Legnica','Леґні́ца'],['Хойнув',51.230,15.930,'Chojnów','Хо́йнуф'],['Болеславець',51.230,15.580,'Bolesławiec','Болесва́вєц'],['Згожелець (кордон)',51.180,15.000,'Zgorzelec','Зґоже́лєц'],
+ ['Герліц',51.175,14.950,'Görlitz','Ґьо́рліц'],['Вайсенберг',51.200,14.660,'Weißenberg','Ва́йсенберк'],['Бауцен',51.210,14.440,'Bautzen','Ба́уцен'],['Буркау',51.180,14.170,'Burkau','Бу́ркау'],['Пульсніц',51.190,14.000,'Pulsnitz','Пу́льсніц'],
+ ['Дрезден',51.110,13.740,'Dresden','Дре́зден'],['Вільсдруфф',51.060,13.540,'Wilsdruff','Ві́льсдруф'],['Носсен',51.070,13.320,'Nossen','Но́сен'],['Гайніхен',50.970,13.130,'Hainichen','Га́йніхен'],['Хемніц',50.865,12.840,'Chemnitz','Ке́мніц'],
+ ['Штолльберг',50.720,12.770,'Stollberg','Што́льберк'],['Гартенштайн',50.670,12.670,'Hartenstein','Га́ртенштайн'],['Цвіккау',50.670,12.480,'Zwickau','Цві́кау'],['Райхенбах',50.590,12.280,'Reichenbach','Ра́йхенбах'],['Плауен',50.480,12.170,'Plauen','Пла́уен'],
+ ['Гоф',50.340,11.850,'Hof','Гоф'],['Мюнхберг',50.190,11.770,'Münchberg','Мю́нхберк'],['Гефрес',50.095,11.720,'Gefrees','Ґефре́с'],['Байройт',49.960,11.610,'Bayreuth','Байро́йт'],['Пегніц',49.750,11.540,'Pegnitz','Пе́ґніц'],
+ ['Шнайттах',49.560,11.350,'Schnaittach','Шна́йтах'],['Нюрнберг',49.430,11.200,'Nürnberg','Ню́рнберк'],['Гільпольтштайн',49.190,11.240,'Hilpoltstein','Гі́льпольтштайн'],['Гредінг',49.050,11.350,'Greding','Ґре́дінґ'],['Денкендорф',48.930,11.460,'Denkendorf','Де́нкендорф'],
+ ['Інгольштадт',48.790,11.470,'Ingolstadt','І́нґольштат'],['Пфаффенгофен',48.560,11.540,'Pfaffenhofen','Пфа́фенго́фен'],['Аллерсгаузен',48.430,11.600,'Allershausen','А́лерсга́узен'],['Мюнхен',48.180,11.600,'München','Мю́нхен']
 ];
+
+/* Which road each stretch is on and the direction shown on its signs.
+   [first stretch, road, direction as on signs, how to read it, direction in Ukrainian (genitive)] */
+var ROADS = [
+ [0, 'М10', 'Краковець', '', 'Краковця'],
+ [5, 'A4', 'Kraków', 'Кра́куф', 'Кракова'],
+ [16, 'A4', 'Katowice', 'Катові́це', 'Катовіце'],
+ [20, 'A4', 'Wrocław', 'Вро́цваф', 'Вроцлава'],
+ [28, 'A4', 'Zgorzelec', 'Зґоже́лєц', 'Згожельця'],
+ [35, 'A4', 'Dresden', 'Дре́зден', 'Дрездена'],
+ [40, 'A4', 'Chemnitz', 'Ке́мніц', 'Хемніца'],
+ [44, 'A72', 'Hof', 'Гоф', 'Гофа'],
+ [50, 'A9', 'Nürnberg', 'Ню́рнберк', 'Нюрнберга'],
+ [56, 'A9', 'München', 'Мю́нхен', 'Мюнхена']
+];
+var ROAD_READ = {
+ 'М10': {pl: 'ем дзє́сєньць', de: 'ем цен'},
+ 'A4': {pl: 'а чте́ри', de: 'а фір'},
+ 'A72': {pl: 'а сєдемдзє́сьонт два', de: 'а цва́йунтзі́пціх'},
+ 'A9': {pl: 'а дзє́вєньць', de: 'а нойн'}
+};
+
+/* What to say. u = Ukrainian (also the meaning shown above a foreign phrase),
+   pl / de = [original, how to read it in Ukrainian letters].
+   Placeholders: {tu}{to}{tp} town, {rd}{rdp} road, {d}{dp}{du} direction, {hn}{hnp}{hc}{hcp}{hcu} hospital and its city. */
+var T = {
+ hello: {u: 'Добрий день. Потрібна швидка допомога.',
+  pl: ['Dzień dobry. Potrzebna jest karetka.', 'Дзєнь до́бри. Потше́бна єст каре́тка.'],
+  de: ['Guten Tag. Wir brauchen einen Rettungswagen.', 'Ґу́тен так. Вір бра́ухен а́йнен ре́тунґсва́ґен.']},
+ lang: {u: {pl: 'Я не розмовляю польською. Хтось говорить українською або англійською?', de: 'Я не розмовляю німецькою. Хтось говорить англійською або українською?'},
+  pl: ['Nie mówię po polsku. Czy ktoś mówi po ukraińsku albo po angielsku?', 'Нє му́вє по по́льску. Чи ктось му́ві по украї́ньску а́льбо по анґє́льску?'],
+  de: ['Ich spreche kein Deutsch. Spricht jemand Englisch oder Ukrainisch?', 'Іх шпре́хе кайн дойч. Шпріхт є́манд е́нґліш о́дер украї́ніш?']},
+ avm: {u: 'У мого сина артеріовенозна мальформація головного мозку, АВМ. Діагноз відомий.',
+  pl: ['Mój syn ma malformację tętniczo-żylną mózgu, AVM. Diagnoza jest znana.', 'Муй син ма мальформа́цьє тентні́чо-жи́льном му́зґу, а-ве-ем. Дьяґно́за єст зна́на.'],
+  de: ['Mein Sohn hat eine arteriovenöse Malformation im Gehirn, AVM. Die Diagnose ist bekannt.', 'Майн зон гат а́йне артеріовеньо́зе мальформаціо́н ім ґегі́рн, а-фау-ем. Ді діаґно́зе іст бека́нт.']},
+ head: {u: 'У нього раптовий сильний головний біль.',
+  pl: ['Ma nagły, silny ból głowy.', 'Ма на́ґви, сі́льни буль ґво́ви.'],
+  de: ['Er hat plötzlich starke Kopfschmerzen.', 'Ер гат пльо́цліх шта́рке ко́пфшме́рцен.']},
+ vomit: {u: 'Він блює.',
+  pl: ['Wymiotuje.', 'Вимйоту́є.'],
+  de: ['Er erbricht.', 'Ер ербрі́хт.']},
+ seiz: {u: 'У нього були судоми.',
+  pl: ['Miał napad drgawek.', 'Мяв на́пад дрґа́век.'],
+  de: ['Er hatte einen Krampfanfall.', 'Ер га́те а́йнен кра́мпфанфаль.']},
+ unc: {u: 'Він знепритомнів.',
+  pl: ['Stracił przytomność.', 'Стра́ців пшито́мносьць.'],
+  de: ['Er hat das Bewusstsein verloren.', 'Ер гат дас беву́стзайн ферльо́рен.']},
+ weak: {u: 'Він не може рухати рукою або ногою з одного боку.',
+  pl: ['Nie może ruszać ręką ani nogą po jednej stronie.', 'Нє мо́же ру́шаць ре́нком а́ні но́ґом по є́дней стро́нє.'],
+  de: ['Er kann Arm oder Bein auf einer Seite nicht bewegen.', 'Ер кан арм о́дер байн ауф а́йнер за́йте ніхт беве́ґен.']},
+ speech: {u: 'Йому важко говорити.',
+  pl: ['Ma trudności z mówieniem.', 'Ма трудно́сьці з мувє́нєм.'],
+  de: ['Er kann schlecht sprechen.', 'Ер кан шлехт шпре́хен.']},
+ vision: {u: 'Він погано бачить.',
+  pl: ['Źle widzi.', 'Зьлє ві́дзі.'],
+  de: ['Er sieht schlecht.', 'Ер зіт шлехт.']},
+ consc: {u: 'Він при свідомості.',
+  pl: ['Jest przytomny.', 'Єст пшито́мни.'],
+  de: ['Er ist bei Bewusstsein.', 'Ер іст бай беву́стзайн.']},
+ breath: {u: 'Він дихає.',
+  pl: ['Oddycha.', 'Одди́ха.'],
+  de: ['Er atmet.', 'Ер а́тмет.']},
+ near: {u: 'Ми біля населеного пункту {tu}.',
+  pl: ['Jesteśmy koło miejscowości {to}.', 'Єсте́сьми ко́во мєйсцово́сьці {tp}.'],
+  de: ['Wir sind in der Nähe von {to}.', 'Вір зінт ін дер не́е фон {tp}.']},
+ road: {u: 'Ми на трасі {rd}, їдемо в напрямку {du}.',
+  pl: ['Jesteśmy na autostradzie {rd}, kierunek {d}.', 'Єсте́сьми на аутостра́дзє {rdp}, кєру́нек {dp}.'],
+  de: ['Wir sind auf der Autobahn {rd}, Fahrtrichtung {d}.', 'Вір зінт ауф дер а́утоба́н {rdp}, фа́ртріхтунґ {dp}.']},
+ hosp: {u: 'Найближча лікарня з нейрохірургією: {hn}, {hcu}.',
+  pl: ['Najbliższy szpital z neurochirurgią: {hn}, {hc}.', 'Найблі́жши шпі́таль з неурохіру́рґьом: {hnp}, {hcp}.'],
+  de: ['Das nächste Krankenhaus mit Neurochirurgie: {hn}, {hc}.', 'Дас не́хсте кра́нкенга́ус міт нойрохірурґі́: {hnp}, {hcp}.']},
+ docs: {u: 'Ось його медичні документи.',
+  pl: ['Tu są jego dokumenty medyczne.', 'Ту сон є́ґо докуме́нти меди́чне.'],
+  de: ['Hier sind seine medizinischen Unterlagen.', 'Гір зінт за́йне медіці́нішен у́нтерля́ґен.']},
+ meds: {u: 'Він приймає ці ліки.',
+  pl: ['Przyjmuje te leki.', 'Пшийму́є те ле́кі.'],
+  de: ['Er nimmt diese Medikamente.', 'Ер німт ді́зе медікаме́нте.']},
+ mother: {u: 'Я його мати.',
+  pl: ['Jestem jego matką.', 'Є́стем є́ґо ма́тком.'],
+  de: ['Ich bin seine Mutter.', 'Іх бін за́йне му́тер.']},
+ father: {u: 'Я його батько.',
+  pl: ['Jestem jego ojcem.', 'Є́стем є́ґо о́йцем.'],
+  de: ['Ich bin sein Vater.', 'Іх бін зайн фа́тер.']}
+};
+var SAY = [
+ ['Виклик допомоги', ['hello', 'lang', 'avm']],
+ ['Що відбувається', ['head', 'vomit', 'seiz', 'unc', 'weak', 'speech', 'vision', 'consc', 'breath']],
+ ['Де ми', ['near', 'road', 'hosp']],
+ ['Для лікарів', ['docs', 'meds', 'mother', 'father']]
+];
+var LANGS = [['uk', 'Українською'], ['pl', 'Польською'], ['de', 'Німецькою']];
 
 /* Ukraine-Poland border as [lat, lon], south to north. A hospital on the far
    side of it is never the first suggestion, however close it is. */
 var B = [[49.400,22.720],[49.802,22.953],[49.956,23.108],[50.120,23.270],[50.280,23.600]];
-var COUNTRY = {UA:'Ukraine', PL:'Poland', DE:'Germany'};
+var COUNTRY = {UA:'Україна', PL:'Польща', DE:'Німеччина'};
+var LANG_OF = {UA:'uk', PL:'pl', DE:'de'};
 
 /* Built-in map for use without a connection: main roads and borders from
    Natural Earth (public domain), and an approximate route line along them.
@@ -853,6 +969,21 @@ function dist(a, b, c, d) {
   var s = Math.sin(rad(c - a) / 2), t = Math.sin(rad(d - b) / 2);
   return 12742 * Math.asin(Math.sqrt(s * s + Math.cos(rad(a)) * Math.cos(rad(c)) * t * t));
 }
+/* distance in km from a point to the segment a-b, all as [lat, lon] */
+function segDist(lat, lon, a, b) {
+  var k = Math.cos(rad(lat));
+  var ax = a[1] * k, ay = a[0], dx = b[1] * k - ax, dy = b[0] - ay, px = lon * k - ax, py = lat - ay;
+  var L = dx * dx + dy * dy, t = L ? Math.max(0, Math.min(1, (px * dx + py * dy) / L)) : 0;
+  return Math.sqrt((px - t * dx) * (px - t * dx) + (py - t * dy) * (py - t * dy)) * 111.2;
+}
+function lineDist(lat, lon, pts) {
+  var best = Infinity;
+  for (var i = 1; i < pts.length; i++) {
+    var d = segDist(lat, lon, pts[i - 1], pts[i]);
+    if (d < best) best = d;
+  }
+  return best;
+}
 function borderLon(lat) {
   if (lat <= B[0][0]) return B[0][1];
   for (var i = 1; i < B.length; i++) {
@@ -868,6 +999,15 @@ function nearestPoint(lat, lon) {
   var best = 0, bd = Infinity;
   for (var i = 0; i < P.length; i++) {
     var d = dist(lat, lon, P[i][1], P[i][2]);
+    if (d < bd) { bd = d; best = i; }
+  }
+  return best;
+}
+/* the stretch between two neighbouring route points that the position is on */
+function nearestStretch(lat, lon) {
+  var best = 0, bd = Infinity;
+  for (var i = 0; i < P.length - 1; i++) {
+    var d = segDist(lat, lon, [P[i][1], P[i][2]], [P[i + 1][1], P[i + 1][2]]);
     if (d < bd) { bd = d; best = i; }
   }
   return best;
@@ -899,7 +1039,7 @@ H.forEach(function (h) { h.pi = nearestPoint(h.la, h.lo); h.pts = []; });
 P.forEach(function (p) { rank(p[1], p[2]).main.h.pts.push(p[0]); });
 
 var $ = function (id) { return document.getElementById(id); };
-var last = null;      /* latest position {lat, lon, pi} */
+var last = null;      /* latest position {lat, lon, pi, seg} */
 var sel = null;       /* hospital shown in the panel */
 var auto = true;      /* panel follows the nearest hospital */
 var follow = true;    /* map keeps the position in view */
@@ -909,7 +1049,7 @@ var watchId = null;
 /* ---------- map ---------- */
 var map = L.map('map', {zoomControl: false, minZoom: 5, maxZoom: 18, zoomSnap: 0.5});
 map.attributionControl.setPrefix(false).setPosition('bottomleft').addAttribution('Natural Earth');
-L.control.zoom({position: 'topleft'}).addTo(map);
+L.control.zoom({position: 'topleft', zoomInTitle: 'Наблизити', zoomOutTitle: 'Віддалити'}).addTo(map);
 map.createPane('base');
 map.getPane('base').style.zIndex = 150;
 map.getPane('base').style.pointerEvents = 'none';
@@ -925,8 +1065,8 @@ function label(lat, lon, cls, html) {
   L.marker([lat, lon], {pane: 'base', interactive: false, keyboard: false,
     icon: L.divIcon({className: cls, html: html, iconSize: [0, 0]})}).addTo(map);
 }
-[['Ukraine', 50.75, 24.1], ['Poland', 51.45, 19.2], ['Germany', 51.65, 12.3], ['Czechia', 49.6, 15.6],
- ['Slovakia', 48.75, 19.6], ['Austria', 48.0, 14.6]].forEach(function (c) { label(c[1], c[2], 'cl', c[0]); });
+[['Україна', 50.75, 24.1], ['Польща', 51.45, 19.2], ['Німеччина', 51.65, 12.3], ['Чехія', 49.6, 15.6],
+ ['Словаччина', 48.75, 19.6], ['Австрія', 48.0, 14.6]].forEach(function (c) { label(c[1], c[2], 'cl', c[0]); });
 P.forEach(function (p) { label(p[1], p[2], 'tl', '<i></i>' + p[0]); });
 
 /* Street map on top whenever there is a connection; it covers the built-in one. */
@@ -934,6 +1074,7 @@ L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom: 19, cros
   attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}).addTo(map);
 
 var approxPts = dec(D.route);
+var routePts = approxPts;
 var routeLine = L.polyline(approxPts, {color: '#1a73e8', weight: 5, opacity: 0.6, interactive: false}).addTo(map);
 var exact = false;
 function setExact(str) {
@@ -943,6 +1084,7 @@ function setExact(str) {
   if (pts.length < 500 || dist(a[0], a[1], P[0][1], P[0][2]) > 30 ||
       dist(z[0], z[1], P[P.length - 1][1], P[P.length - 1][2]) > 30) return false;
   routeLine.setLatLngs(pts).setStyle({opacity: 0.7, dashArray: null});
+  routePts = pts;
   exact = true;
   return true;
 }
@@ -975,19 +1117,19 @@ var meMarker = L.marker([0, 0], {interactive: false, keyboard: false, zIndexOffs
 
 H.forEach(function (h) {
   h.m = L.marker([h.la, h.lo], {keyboard: false, title: h.n,
-    icon: L.divIcon({className: 'hm t' + h.k, html: '<i>H</i><span>' + (h.lb || h.c) + '</span>', iconSize: [30, 30], iconAnchor: [15, 15]})});
+    icon: L.divIcon({className: 'hm t' + h.k, html: '<i>H</i><span>' + (h.lb || h.cu) + '</span>', iconSize: [30, 30], iconAnchor: [15, 15]})});
   h.m.on('click', function () { pick(h); });
   h.m.addTo(map);
 });
 
 /* ---------- panel ---------- */
-function km(d) { return (d < 10 ? d.toFixed(1) : Math.round(d)) + ' km'; }
+function km(d) { return (d < 10 ? d.toFixed(1).replace('.', ',') : Math.round(d)) + ' км'; }
 function side(h) {
   if (!last) return '';
-  return h.pi > last.pi ? 'towards Munich' : h.pi < last.pi ? 'towards Lviv' : '';
+  return h.pi > last.pi ? 'у бік Мюнхена' : h.pi < last.pi ? 'у бік Львова' : '';
 }
 function where(h) {
-  var parts = [h.c + ', ' + COUNTRY[h.cc]];
+  var parts = [h.cu + ', ' + COUNTRY[h.cc]];
   if (last) parts.push(km(dist(last.lat, last.lon, h.la, h.lo)));
   var s = side(h);
   if (s) parts.push(s);
@@ -995,14 +1137,14 @@ function where(h) {
 }
 function render() {
   if (!sel) return;
-  $('mode').textContent = auto && last ? 'Nearest' : 'Selected';
+  $('mode').textContent = auto && last ? 'Найближча' : 'Обрана';
   $('uni').hidden = !sel.u;
   $('hname').textContent = sel.n;
   $('hwhere').textContent = where(sel);
   $('haddr').textContent = sel.a;
   $('go').href = 'https://www.google.com/maps/dir/?api=1&destination=' + sel.la + ',' + sel.lo + '&travelmode=driving';
   $('call').href = 'tel:' + sel.th;
-  $('telnote').textContent = sel.tl + ' ' + sel.t;
+  $('telnote').textContent = sel.tl + ': ' + sel.t;
   $('card').hidden = false;
   if (last) link.setLatLngs([[last.lat, last.lon], [sel.la, sel.lo]]).addTo(map);
 }
@@ -1031,7 +1173,7 @@ function pick(h) {             /* chosen by hand: stays until the location butto
 /* ---------- location ---------- */
 function onFix(pos) {
   var lat = pos.coords.latitude, lon = pos.coords.longitude;
-  last = {lat: lat, lon: lon, pi: nearestPoint(lat, lon)};
+  last = {lat: lat, lon: lon, pi: nearestPoint(lat, lon), seg: nearestStretch(lat, lon)};
   meMarker.setLatLng([lat, lon]).addTo(map);
   accCircle.setLatLng([lat, lon]).setRadius(pos.coords.accuracy || 1).addTo(map);
   var arrow = meMarker.getElement() && meMarker.getElement().firstChild;
@@ -1048,26 +1190,26 @@ function onFix(pos) {
   else if (follow && !map.getBounds().pad(-0.2).contains([lat, lon])) map.panTo([lat, lon]);
   var t = new Date(pos.timestamp || Date.now());
   var p = P[last.pi], off = dist(lat, lon, p[1], p[2]);
-  $('status').textContent = 'Near ' + p[0] + (off >= 2 ? ' (' + km(off) + ')' : '') +
-    ' · ±' + Math.round(pos.coords.accuracy) + ' m · ' +
+  $('status').textContent = 'Біля: ' + p[0] + (p[3] && /[a-z]/i.test(p[3]) ? ' / ' + p[3] : '') + (off >= 2 ? ', ' + km(off) : '') +
+    ' · ±' + Math.round(pos.coords.accuracy) + ' м · ' +
     ('0' + t.getHours()).slice(-2) + ':' + ('0' + t.getMinutes()).slice(-2);
 }
 function onErr(err) {
   if (last && err.code !== 1) return;          /* keep the last good position on a short dropout */
   var hosted = /^https?:$/.test(location.protocol);
-  $('status').textContent = (err.code !== 1 ? 'No location fix yet. Tap the location button, or' :
-    hosted ? 'Location is blocked for this site. Allow it under the icon left of the address, or' :
-    'Chrome gives no location to a page opened as a file. Open the hosted address, or') +
-    ' tap a hospital on the map.';
+  $('status').textContent = (err.code !== 1 ? 'Місцезнаходження ще не визначено. Натисніть кнопку розташування або' :
+    hosted ? 'Доступ до місцезнаходження заблоковано для цього сайту. Дозвольте його через значок ліворуч від адреси або' :
+    'Chrome не дає місцезнаходження сторінці, відкритій як файл. Відкрийте адресу сайту або') +
+    ' торкніться лікарні на карті.';
   $('me').classList.remove('on');
 }
 function start() {
   if (!navigator.geolocation) {
-    $('status').textContent = 'This browser has no location service. Tap a hospital on the map.';
+    $('status').textContent = 'Цей браузер не визначає місцезнаходження. Торкніться лікарні на карті.';
     return;
   }
   if (watchId !== null) navigator.geolocation.clearWatch(watchId);
-  if (!last) $('status').textContent = 'Getting location…';
+  if (!last) $('status').textContent = 'Визначаю місцезнаходження…';
   $('me').classList.add('on');
   watchId = navigator.geolocation.watchPosition(onFix, onErr, {enableHighAccuracy: true, timeout: 30000, maximumAge: 5000});
 }
@@ -1086,7 +1228,7 @@ $('fit').addEventListener('click', function () {
   fitRoute();
 });
 
-/* ---------- list ---------- */
+/* ---------- list of hospitals ---------- */
 function el(tag, cls, text) {
   var e = document.createElement(tag);
   if (cls) e.className = cls;
@@ -1099,7 +1241,7 @@ function openList() {
   H.forEach(function (h) {
     var r = el('button', 'row');
     r.type = 'button';
-    var b = el('b', '', h.c);
+    var b = el('b', '', h.cu);
     if (last) b.appendChild(el('span', '', km(dist(last.lat, last.lon, h.la, h.lo))));
     r.appendChild(b);
     r.appendChild(el('small', '', h.n));
@@ -1112,9 +1254,94 @@ function openList() {
 $('listbtn').addEventListener('click', openList);
 $('close').addEventListener('click', function () { $('sheet').hidden = true; });
 
+/* ---------- what to say ---------- */
+function langHere() {               /* language of the place the phone is in */
+  var s = last.seg;
+  if (s <= 3) return 'uk';
+  if (s === 4) return inUA(last.lat, last.lon) ? 'uk' : 'pl';
+  if (s <= 33) return 'pl';
+  if (s === 34) return last.pi >= 35 ? 'de' : 'pl';
+  return 'de';
+}
+function roadHere() {               /* road and direction, only when the phone is on the route */
+  if (!last || lineDist(last.lat, last.lon, routePts) > (exact ? 1.5 : 6)) return null;
+  var r = ROADS[0];
+  for (var i = 0; i < ROADS.length; i++) if (ROADS[i][0] <= last.seg) r = ROADS[i];
+  return r;
+}
+function fill(str, lang, v) {
+  return str.replace(/\{(\w+)\}/g, function (m, k) { return v[k] != null ? v[k] : '…'; });
+}
+var sayLang = null;
+function renderSay() {
+  var lang = sayLang;
+  var chips = $('langs');
+  chips.textContent = '';
+  LANGS.forEach(function (l) {
+    var b = el('button', l[0] === lang ? 'on' : '', l[1]);
+    b.type = 'button';
+    b.addEventListener('click', function () { sayLang = l[0]; renderSay(); });
+    chips.appendChild(b);
+  });
+  var cr = $('callrow');
+  cr.textContent = '';
+  (lang === 'uk' ? ['103', '112'] : ['112']).forEach(function (n) {
+    var a = el('a', '', 'Подзвонити ' + n);
+    a.href = 'tel:' + n;
+    cr.appendChild(a);
+  });
+  var v = {};
+  if (last) {
+    var p = P[last.pi];
+    v.tu = p[0].replace(/ \(.*\)$/, ''); v.to = p[3] || v.tu; v.tp = p[4] || v.tu;
+  }
+  var r = roadHere();
+  if (r) {
+    v.rd = r[1]; v.rdp = (ROAD_READ[r[1]] || {})[lang] || r[1];
+    v.d = r[2]; v.dp = r[3] || r[2]; v.du = r[4];
+  }
+  if (sel) {
+    var foreign = LANG_OF[sel.cc] !== 'uk';
+    v.hn = sel.s || sel.n; v.hnp = sel.np || v.hn;
+    v.hc = sel.co; v.hcp = sel.cp || sel.co; v.hcu = sel.cu;
+    if (lang === 'uk' && !foreign) v.hn = sel.n;
+  }
+  var box = $('phrases');
+  box.textContent = '';
+  SAY.forEach(function (sec) {
+    var items = sec[1].filter(function (k) {
+      if (k === 'lang') return lang !== 'uk';
+      if (k === 'near') return !!last;
+      if (k === 'road') return !!r;
+      if (k === 'hosp') return !!sel;
+      return true;
+    });
+    if (!items.length) return;
+    box.appendChild(el('h3', '', sec[0]));
+    items.forEach(function (k) {
+      var t = T[k], u = typeof t.u === 'string' ? t.u : (t.u[lang] || t.u.pl);
+      var d = el('div', 'ph' + (lang === 'uk' ? ' one' : ''));
+      d.appendChild(el('p', 'm', fill(u, lang, v)));
+      if (lang !== 'uk') {
+        d.appendChild(el('p', 'o', fill(t[lang][0], lang, v)));
+        d.appendChild(el('p', 'r', fill(t[lang][1], lang, v)));
+      }
+      box.appendChild(d);
+    });
+  });
+}
+$('saybtn').addEventListener('click', function () {
+  /* nearest hospital shown: speak the language of the place; hospital picked by hand: its language */
+  sayLang = auto && last ? langHere() : sel ? LANG_OF[sel.cc] : last ? langHere() : 'pl';
+  renderSay();
+  $('say').hidden = false;
+  $('say').querySelector('.sb').scrollTop = 0;
+});
+$('sayclose').addEventListener('click', function () { $('say').hidden = true; });
+
 /* Exposed for testing; the page itself does not use this. */
-window.__hosp = {H: H, P: P, rank: rank, nearestPoint: nearestPoint, inUA: inUA, map: map,
-  state: function () { return {sel: sel && sel.c, auto: auto, follow: follow, exact: exact, routePts: routeLine.getLatLngs().length}; }};
+window.__hosp = {H: H, P: P, T: T, rank: rank, nearestPoint: nearestPoint, inUA: inUA, map: map,
+  state: function () { return {sel: sel && sel.cu, auto: auto, follow: follow, exact: exact, routePts: routeLine.getLatLngs().length, seg: last && last.seg, sayLang: sayLang}; }};
 
 start();
 
@@ -1123,7 +1350,7 @@ if (/^https?:$/.test(location.protocol) && window.isSecureContext && 'serviceWor
   navigator.serviceWorker.register('sw.js').then(function () {
     return caches.open('hosp-v2').then(function (c) { return c.add(location.href); });
   }).then(function () {
-    $('off').textContent = ' Saved for offline use.';
+    $('off').textContent = ' Збережено для роботи без інтернету.';
   }).catch(function () {});
 }
 })();
