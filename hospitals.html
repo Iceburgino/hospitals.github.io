@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#b3261e">
+<title>Nearest neurosurgery: Lviv – Munich</title>
+<style>
+:root{--bg:#f3f4f6;--card:#fff;--fg:#14171a;--mut:#56606b;--line:#d5d9df;--acc:#0b57d0;--accfg:#fff;--tag:#e3ecfd;--tagfg:#0b4bb5}
+@media (prefers-color-scheme:dark){:root{--bg:#0e1013;--card:#1a1d22;--fg:#f0f2f4;--mut:#a2aab4;--line:#30343b;--acc:#8ab4f8;--accfg:#0e1013;--tag:#233047;--tagfg:#b3cdfb}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+header{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 14px;background:var(--bg);border-bottom:1px solid var(--line)}
+h1{margin:0;font-size:18px;line-height:1.2}
+nav{display:flex;gap:6px;flex:none}
+nav a{display:block;min-width:58px;padding:11px 12px;border-radius:10px;background:#b3261e;color:#fff;font-weight:700;text-align:center;text-decoration:none}
+nav a span{font-weight:500;font-size:12px}
+main{max-width:560px;margin:0 auto;padding:12px 14px 28px}
+h2{margin:22px 2px 8px;font-size:13px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--mut)}
+#locate{display:block;width:100%;padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--fg);font:inherit;font-weight:600}
+#status{min-height:1.4em;margin:8px 2px 12px;font-size:14px;color:var(--mut)}
+.card{padding:16px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+.card h3{margin:0 0 2px;font-size:21px;line-height:1.25}
+.tag{display:inline-block;margin-bottom:8px;padding:2px 8px;border-radius:999px;background:var(--tag);color:var(--tagfg);font-size:12px;font-weight:600}
+.where{margin:0 0 10px;font-weight:600}
+.addr{margin:0 0 14px;color:var(--mut)}
+.btn{display:block;margin-top:8px;padding:15px;border:1px solid var(--line);border-radius:12px;color:var(--fg);font-size:17px;font-weight:600;text-align:center;text-decoration:none}
+.btn.go{border-color:var(--acc);background:var(--acc);color:var(--accfg)}
+.note{margin:6px 0 0;font-size:13px;color:var(--mut);text-align:center}
+.row{display:block;width:100%;margin:0 0 8px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--fg);font:inherit;text-align:left}
+.row b{display:flex;justify-content:space-between;gap:10px}
+.row b span{flex:none;font-weight:600}
+.row small{display:block;margin-top:2px;font-size:13px;color:var(--mut)}
+.row small.pts{margin-top:6px;color:var(--fg)}
+.foot{margin:22px 2px 0;font-size:12px;color:var(--mut)}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header>
+<h1>Nearest neurosurgery</h1>
+<nav><a href="tel:112">112</a><a href="tel:103">103 <span>UA</span></a></nav>
+</header>
+<main>
+<button id="locate" type="button">Use my location</button>
+<p id="status" role="status"></p>
+<section id="card" class="card" hidden></section>
+<section id="alts" hidden><h2>Next nearest</h2><div id="altlist"></div></section>
+<section><h2>All hospitals, Lviv to Munich</h2><div id="all"></div></section>
+<p class="foot">Distances are straight-line. Addresses and numbers checked 20 Dec 2026.<span id="off"></span></p>
+</main>
+<script>
+(function () {
+'use strict';
+
+/* Hospitals with adult neurosurgery, in route order.
+   n name, c city, cc country, a address, t phone shown, th phone dialled,
+   tl what the number reaches, la/lo coordinates, u university centre */
+var H = [
+ {n:'St. Panteleimon Hospital (Лікарня Св. Пантелеймона)', c:'Lviv', cc:'UA', a:'вул. Миколайчука 9, Львів', t:'0 800 333 003', th:'+380800333003', tl:'Hospital hotline', la:49.87418, lo:24.03962},
+ {n:'Kliniczny Szpital Wojewódzki nr 2', c:'Rzeszów', cc:'PL', a:'ul. Lwowska 60, 35-301 Rzeszów', t:'+48 17 866 40 00', th:'+48178664000', tl:'Switchboard', la:50.03545, lo:22.03554},
+ {n:'Szpital Wojewódzki im. św. Łukasza', c:'Tarnów', cc:'PL', a:'ul. Lwowska 178a, 33-100 Tarnów', t:'+48 14 631 50 00', th:'+48146315000', tl:'Switchboard', la:50.01264, lo:21.03310},
+ {n:'Szpital Uniwersytecki', c:'Kraków', cc:'PL', a:'ul. Jakubowskiego 2, 30-688 Kraków', t:'+48 12 400 17 50', th:'+48124001750', tl:'Emergency department', la:50.00986, lo:20.00259, u:1},
+ {n:'Uniwersyteckie Centrum Kliniczne (Ligota)', c:'Katowice', cc:'PL', a:'ul. Medyków 14, 40-752 Katowice', t:'+48 32 789 40 00', th:'+48327894000', tl:'Switchboard', la:50.22394, lo:18.95448, u:1},
+ {n:'Uniwersytecki Szpital Kliniczny', c:'Opole', cc:'PL', a:'al. Witosa 26, 45-401 Opole', t:'+48 77 452 07 45', th:'+48774520745', tl:'Switchboard', la:50.67690, lo:17.97582, u:1},
+ {n:'Uniwersytecki Szpital Kliniczny', c:'Wrocław', cc:'PL', a:'ul. Borowska 213, 50-556 Wrocław', t:'+48 71 733 29 64', th:'+48717332964', tl:'Emergency department', la:51.07441, lo:17.03096, u:1},
+ {n:'Wojewódzki Szpital Specjalistyczny', c:'Legnica', cc:'PL', a:'ul. Iwaszkiewicza 5, 59-220 Legnica', t:'+48 76 721 10 00', th:'+48767211000', tl:'Switchboard', la:51.20841, lo:16.21640},
+ {n:'Städtisches Klinikum Görlitz', c:'Görlitz', cc:'DE', a:'Girbigsdorfer Str. 1-3, 02828 Görlitz', t:'+49 3581 37-0', th:'+493581370', tl:'Switchboard', la:51.16105, lo:14.96911},
+ {n:'Universitätsklinikum Carl Gustav Carus', c:'Dresden', cc:'DE', a:'Fetscherstr. 74, 01307 Dresden', t:'+49 351 458-0', th:'+493514580', tl:'Switchboard', la:51.05704, lo:13.78132, u:1},
+ {n:'Klinikum Chemnitz', c:'Chemnitz', cc:'DE', a:'Flemmingstr. 2, 09116 Chemnitz', t:'+49 371 333-0', th:'+493713330', tl:'Switchboard', la:50.84449, lo:12.88609},
+ {n:'Heinrich-Braun-Klinikum', c:'Zwickau', cc:'DE', a:'Karl-Keil-Str. 35, 08060 Zwickau', t:'+49 375 51-0', th:'+49375510', tl:'Switchboard', la:50.72200, lo:12.43246},
+ {n:'Helios Vogtland-Klinikum', c:'Plauen', cc:'DE', a:'Röntgenstr. 2, 08529 Plauen', t:'+49 3741 49-0', th:'+493741490', tl:'Switchboard', la:50.49179, lo:12.15353},
+ {n:'Sana Klinikum Hof', c:'Hof', cc:'DE', a:'Eppenreuther Str. 9, 95032 Hof', t:'+49 9281 98-0', th:'+499281980', tl:'Switchboard', la:50.30292, lo:11.91553},
+ {n:'Klinikum Bayreuth, Klinik Hohe Warte', c:'Bayreuth', cc:'DE', a:'Hohe Warte 8, 95445 Bayreuth', t:'+49 921 400-01', th:'+4992140001', tl:'Switchboard, Hohe Warte site', la:49.96803, lo:11.58507},
+ {n:'Klinikum Nürnberg Süd', c:'Nuremberg', cc:'DE', a:'Breslauer Str. 201, 90471 Nürnberg', t:'+49 911 398-0', th:'+499113980', tl:'Switchboard', la:49.41281, lo:11.14857, u:1},
+ {n:'Klinikum Ingolstadt', c:'Ingolstadt', cc:'DE', a:'Krumenauerstr. 25, 85049 Ingolstadt', t:'+49 841 880-0', th:'+498418800', tl:'Switchboard', la:48.77049, lo:11.37728},
+ {n:'TUM Klinikum rechts der Isar', c:'Munich', cc:'DE', a:'Ismaninger Str. 22, 81675 München', t:'+49 89 4140-0', th:'+498941400', tl:'Switchboard', la:48.13696, lo:11.59879, u:1},
+ {n:'LMU Klinikum Großhadern', c:'Munich', cc:'DE', a:'Marchioninistr. 15, 81377 München', t:'+49 89 4400-0', th:'+498944000', tl:'Switchboard', la:48.11142, lo:11.47030, u:1}
+];
+
+/* Points along the road, in driving order Lviv -> Munich */
+var P = [
+ ['Lviv',49.840,24.030],['Ivano-Frankove',49.920,23.730],['Novoiavorivsk',49.930,23.570],['Yavoriv',49.940,23.390],['Krakovets border',49.956,23.130],
+ ['Korczowa border',49.953,23.080],['Radymno',49.945,22.820],['Jarosław',50.040,22.640],['Przeworsk',50.080,22.490],['Łańcut',50.100,22.230],
+ ['Rzeszów',50.090,22.050],['Sędziszów Młp.',50.080,21.700],['Dębica',50.080,21.410],['Tarnów',50.050,20.990],['Brzesko',49.990,20.610],
+ ['Bochnia',49.990,20.430],['Kraków Wieliczka',49.995,20.030],['Kraków Balice',50.070,19.800],['Chrzanów',50.120,19.400],['Mysłowice',50.210,19.140],
+ ['Katowice',50.240,19.020],['Gliwice',50.270,18.710],['Kleszczów',50.330,18.560],['Strzelce Opolskie',50.450,18.290],['Krapkowice',50.500,18.030],
+ ['Opole',50.570,17.890],['Brzeg',50.780,17.410],['Oława',50.880,17.200],['Wrocław',51.035,16.970],['Kąty Wrocławskie',51.045,16.780],
+ ['Kostomłoty',51.060,16.680],['Legnica',51.170,16.180],['Chojnów',51.230,15.930],['Bolesławiec',51.230,15.580],['Zgorzelec border',51.180,15.000],
+ ['Görlitz',51.175,14.950],['Weißenberg',51.200,14.660],['Bautzen',51.210,14.440],['Burkau',51.180,14.170],['Pulsnitz',51.190,14.000],
+ ['Dresden',51.110,13.740],['Wilsdruff',51.060,13.540],['Nossen',51.070,13.320],['Hainichen',50.970,13.130],['Chemnitz',50.865,12.840],
+ ['Stollberg',50.720,12.770],['Hartenstein',50.670,12.670],['Zwickau',50.670,12.480],['Reichenbach',50.590,12.280],['Plauen',50.480,12.170],
+ ['Hof',50.340,11.850],['Münchberg',50.190,11.770],['Gefrees',50.095,11.720],['Bayreuth',49.960,11.610],['Pegnitz',49.750,11.540],
+ ['Schnaittach',49.560,11.350],['Nuremberg',49.430,11.200],['Hilpoltstein',49.190,11.240],['Greding',49.050,11.350],['Denkendorf',48.930,11.460],
+ ['Ingolstadt',48.790,11.470],['Pfaffenhofen',48.560,11.540],['Allershausen',48.430,11.600],['Munich',48.180,11.600]
+];
+
+/* Ukraine-Poland border as [lat, lon], south to north. A hospital on the far
+   side of it is never the first suggestion, however close it is. */
+var B = [[49.400,22.720],[49.802,22.953],[49.956,23.108],[50.120,23.270],[50.280,23.600]];
+var COUNTRY = {UA:'Ukraine', PL:'Poland', DE:'Germany'};
+
+function rad(x) { return x * Math.PI / 180; }
+function dist(a, b, c, d) {
+  var s = Math.sin(rad(c - a) / 2), t = Math.sin(rad(d - b) / 2);
+  return 12742 * Math.asin(Math.sqrt(s * s + Math.cos(rad(a)) * Math.cos(rad(c)) * t * t));
+}
+function borderLon(lat) {
+  if (lat <= B[0][0]) return B[0][1];
+  for (var i = 1; i < B.length; i++) {
+    if (lat <= B[i][0]) {
+      var p = B[i - 1], q = B[i];
+      return p[1] + (lat - p[0]) / (q[0] - p[0]) * (q[1] - p[1]);
+    }
+  }
+  return B[B.length - 1][1];
+}
+function inUA(lat, lon) { return lon > borderLon(lat); }
+function nearestPoint(lat, lon) {
+  var best = 0, bd = Infinity;
+  for (var i = 0; i < P.length; i++) {
+    var d = dist(lat, lon, P[i][1], P[i][2]);
+    if (d < bd) { bd = d; best = i; }
+  }
+  return best;
+}
+/* Hospitals sorted by distance; the first one on this side of the border leads. */
+function rank(lat, lon) {
+  var ua = inUA(lat, lon);
+  var list = H.map(function (h) { return {h: h, d: dist(lat, lon, h.la, h.lo), same: (h.cc === 'UA') === ua}; });
+  list.sort(function (x, y) { return x.d - y.d; });
+  var main = list.filter(function (x) { return x.same; })[0];
+  return {main: main, alts: list.filter(function (x) { return x !== main; }).slice(0, 2)};
+}
+
+H.forEach(function (h) { h.pi = nearestPoint(h.la, h.lo); h.pts = []; });
+P.forEach(function (p) { rank(p[1], p[2]).main.h.pts.push(p[0]); });
+
+/* Expose the logic for testing; the page itself does not use this. */
+window.__hosp = {H: H, P: P, rank: rank, nearestPoint: nearestPoint, inUA: inUA};
+
+var $ = function (id) { return document.getElementById(id); };
+var last = null;
+
+function el(tag, cls, text) {
+  var e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (text != null) e.textContent = text;
+  return e;
+}
+function km(d) { return (d < 10 ? d.toFixed(1) : Math.round(d)) + ' km'; }
+function side(h) {
+  if (!last) return '';
+  return h.pi > last.pi ? 'towards Munich' : h.pi < last.pi ? 'towards Lviv' : '';
+}
+function where(h) {
+  var parts = [h.c + ', ' + COUNTRY[h.cc]];
+  if (last) parts.push(km(dist(last.lat, last.lon, h.la, h.lo)));
+  var s = side(h);
+  if (s) parts.push(s);
+  return parts.join(' · ');
+}
+function showCard(h) {
+  var c = $('card');
+  c.textContent = '';
+  if (h.u) c.appendChild(el('div', 'tag', 'University centre'));
+  c.appendChild(el('h3', '', h.n));
+  c.appendChild(el('p', 'where', where(h)));
+  c.appendChild(el('p', 'addr', h.a));
+  var go = el('a', 'btn go', 'Navigate in Google Maps');
+  go.href = 'https://www.google.com/maps/dir/?api=1&destination=' + h.la + ',' + h.lo + '&travelmode=driving';
+  c.appendChild(go);
+  var call = el('a', 'btn', 'Call ' + h.t);
+  call.href = 'tel:' + h.th;
+  c.appendChild(call);
+  c.appendChild(el('p', 'note', h.tl));
+  c.hidden = false;
+}
+function row(h, right, sub, sub2) {
+  var r = el('button', 'row');
+  r.type = 'button';
+  var b = el('b', '', h.c);
+  if (right) b.appendChild(el('span', '', right));
+  r.appendChild(b);
+  r.appendChild(el('small', '', sub));
+  if (sub2) r.appendChild(el('small', 'pts', sub2));
+  r.addEventListener('click', function () {
+    showCard(h);
+    window.scrollTo(0, 0);
+  });
+  return r;
+}
+function showAlts(alts) {
+  var box = $('altlist');
+  box.textContent = '';
+  alts.forEach(function (x) {
+    var s = side(x.h);
+    box.appendChild(row(x.h, km(x.d), x.h.n + ' · ' + COUNTRY[x.h.cc] + (s ? ' · ' + s : '')));
+  });
+  $('alts').hidden = !alts.length;
+}
+function locate() {
+  if (!navigator.geolocation) {
+    $('status').textContent = 'This browser has no location service. Pick a hospital below.';
+    return;
+  }
+  $('status').textContent = 'Getting location…';
+  navigator.geolocation.getCurrentPosition(function (pos) {
+    var lat = pos.coords.latitude, lon = pos.coords.longitude;
+    last = {lat: lat, lon: lon, pi: nearestPoint(lat, lon)};
+    var r = rank(lat, lon);
+    showCard(r.main.h);
+    showAlts(r.alts);
+    var t = new Date(pos.timestamp || Date.now());
+    var p = P[last.pi], off = dist(lat, lon, p[1], p[2]);
+    $('status').textContent = 'Near ' + p[0] + (off >= 2 ? ' (' + km(off) + ')' : '') +
+      ' · ±' + Math.round(pos.coords.accuracy) + ' m · ' +
+      ('0' + t.getHours()).slice(-2) + ':' + ('0' + t.getMinutes()).slice(-2);
+    $('locate').textContent = 'Update location';
+  }, function (err) {
+    var hosted = /^https?:$/.test(location.protocol);
+    $('status').textContent = (err.code !== 1 ? 'No location fix yet. Tap again, or' :
+      hosted ? 'Location is blocked for this site. Allow it under the icon left of the address, or' :
+      'Chrome gives no location to a page opened as a file. Open the hosted address, or') +
+      ' pick the hospital by the last town you passed.';
+  }, {enableHighAccuracy: true, timeout: 25000, maximumAge: 30000});
+}
+
+var all = $('all');
+H.forEach(function (h) {
+  all.appendChild(row(h, '', h.n, h.pts.join(' · ')));
+});
+$('locate').addEventListener('click', locate);
+locate();
+
+/* When served from a web address, keep a copy so the page opens without a connection. */
+if (/^https?:$/.test(location.protocol) && window.isSecureContext && 'serviceWorker' in navigator && window.caches) {
+  navigator.serviceWorker.register('sw.js').then(function () {
+    return caches.open('hosp-v1').then(function (c) { return c.add(location.href); });
+  }).then(function () {
+    $('off').textContent = ' Saved for offline use.';
+  }).catch(function () {});
+}
+})();
+</script>
+</body>
+</html>
